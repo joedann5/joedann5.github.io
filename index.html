@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joseph Dann | Computer Science</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Joseph Dann</h1>
+    <p>Computer Science at Michigan State, class of 2028</p>
+    <p> Internship Interests: Quantitative roles, Software Engineering (front end or back end), Data Science, Cybersecurity, Networking, AI, and broadcast/master control </p>
+  </header>
+  <main>
+    <section>
+      <h2>Projects</h2>
+      <article>
+        <h3>QB Yard Predict:</h3>
+        <p>I started this project because I'm highly interested in sports. The question I wanted to answer was whether a team's pass-defense ranking and passing yards allowed, weather conditions, and a QB's overall performance actually affect how that QB will perform against that defense. I built a Python tool that uses one library and one API to test this. The first is nflreadpy, a library that loads nflverse data: historical player stats, schedules, pre-game point spreads and scoring totals, and roof and wind data. The second is Open-Meteo, a weather API my tool uses to pull the forecast for the QB's next game.</p>
+        <p>The hardest part was figuring out whether this data could actually predict accurate stat lines. To test it, I built a walk-forward backtest, where every prediction only uses games played before it, across about 2,000 QB games from 2023 to 2026. I measured the average miss in passing yards. Using a QB's career average was off by about 60 yards, using only his last 5 games was off by about 63, and my full model was off by about 58.</p>
+        <p>My conclusion was that the model can't accurately predict individual stat lines. Defense ranking and recent form added almost nothing. The only inputs that measurably helped were game script (the point spread and scoring total) and strong wind (15+ mph, using nflverse's recorded wind), and even then the model was only about 2 yards better than a career average. Finding that the usual talking points don't hold up was the most useful result of the project.</p>
+      
+        <h3>Traveling Salesperson Problem (CSE 331: Algorithms and Data Structures, Fall 2026):</h3>
+        <p>The goal is to find the shortest round trip that visits each city exactly once. I modeled six cities as a complete weighted graph, stored as an adjacency matrix, where the answer is a minimum-weight Hamiltonian cycle. I compared two approaches in Python:
+        <ul><li>Brute force checks all (n−1)! = 120 tours and guarantees the optimal route, with a length of 166. It runs in O(n!) time and uses O(n) extra space by generating one permutation at a time.</li>
+        <li>Nearest neighbor is a greedy heuristic that always visits the closest unvisited city. It runs in O(n²) time and found a route of 170 from my start city, about 2.4% longer than optimal.</li></ul>
+        Timing showed how fast factorial growth takes over. Brute force took about 1 second for 10 cities and 8.4 seconds for 11, and I estimate 20 cities would take about 16,000 years. The problem is NP-hard, meaning no polynomial-time algorithm is known for finding the best route. I used Claude to help explain the problem and write the three functions, then verified the results with unit tests and checked the optimal tour by hand.</p>
+       
+        <h3>Image Pixelation in ARM Assembly (CSE 320: Computer Organization):</h3>
+        <p>I wrote the core of an image filter in AArch64 assembly, working with provided C code that reads and writes the PNG files. First, I built a monochrome image data type: a 2D array of doubles, where 0.0 is black and 1.0 is white, with functions to create, destroy, read and update it. Then I wrote a function that returns a new, pixelated copy by replacing each 8×8 block with the average of its 64 pixels. Where a block runs past the right or bottom edge, it reuses the last column or row so it never reads outside the image.</p>
+        <p>I first worked through the logic on paper. The hardest part was summing the pixel values correctly and writing the results to the right positions. I used Claude as a coding assistant to help write the functions and find where my logic was going wrong.</p>
+      
+        <h3>In progress: </h3>
+        <p>I'm currently building this website and a project for my internship.</p>
+    </article>
+    </section>
+    <h2>Experience</h2>
+    <article>
+    <h3>Technical Operations & Engineering Intern, WKAR Public Media (Aug 2026 – Present)</h3>
+    <p>I support TV and radio broadcasts by monitoring systems and troubleshooting technical issues to keep programming on air. I also check video, audio and captions for quality, keep transmitter and station logs, and verify that station IDs air correctly.</p>
+    
+    <h3>Computer Science Instructor (Python), Engineering Society of Detroit (Jun 2024 – May 2026)</h3>
+    <p>I designed and taught an 11-session Python course to more than 20 students and helped them debug their code. Average assessment scores rose from 61% to 70%.</p>
+
+    <h3>Retail Sales Associate, Best Buy (Nov 2024 – Present)</h3>
+    <p>I explain technical products in plain language and help customers compare options. I've been recognized as a top 10% sales associate company-wide and a top performer in Home Theater.</p>
+    </article>
+    <section>
+        <h2>Skills</h2>
+    <article>
+        <p>Languages: C++, Python, C, ARM Assembly, HTML</p>
+        <p>Tools: Git, GitHub, VS Code</p>
+    </article>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <a href="https://www.linkedin.com/in/joseph-dann-083924288/">LinkedIn</a>
+      <a href="https://github.com/joedann5">GitHub</a>
+    </section>
+  </main>
+</body>
+</html>
